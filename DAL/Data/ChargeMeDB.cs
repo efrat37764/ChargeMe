@@ -14,11 +14,11 @@ namespace DAL.Data
         {
         }
 
-        DbSet<User> Users { get; set; }
-        DbSet<ChargingStation> ChargingStations { get; set; }
-        DbSet<ConnectorType> ConnectorTypes { get; set; }
-        DbSet<Booking> Bookings { get; set; }
-        DbSet<DeviationReport> DeviationReports { get; set; }
+        public DbSet<User> Users { get; set; }
+        public DbSet<ChargingStation> ChargingStations { get; set; }
+        public DbSet<ConnectorType> ConnectorTypes { get; set; }
+        public DbSet<Booking> Bookings { get; set; }
+        public DbSet<DeviationReport> DeviationReports { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
