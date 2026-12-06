@@ -1,4 +1,5 @@
 using DAL.Data;
+using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +13,12 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ChargeMeDB>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// הזרקת תלויות
+// ===============DAL===============
+builder.Services.AddScoped<IConnectorTypeRepository, ConnectorTypeRepository>();
+builder.Services.AddScoped<IDeviationReportRepository, DeviationReportRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 
 var app = builder.Build();
