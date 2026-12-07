@@ -13,7 +13,7 @@ namespace DTO
         public int ChargingStationId { get; set; }
         public DateTime ScheduledStartTime { get; set; }
         public DateTime ScheduledEndTime { get; set; }
-        public TimeOnly ActualStartTime { get; set; }
-        public TimeOnly ActualEndTime { get; set; }
+        public TimeOnly? ActualStartTime { get; set; }
+        public TimeOnly? ActualEndTime { get; set; }
     }
 }

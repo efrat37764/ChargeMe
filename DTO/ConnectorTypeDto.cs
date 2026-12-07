@@ -12,5 +12,7 @@ namespace DTO
         public string Name { get; set; }
         public double PowerKw { get; set; }
         public decimal PricePerHour { get; set; }
+
+        public List<ChargingStationDto> ChargingStations { get; set; }
     }
 }

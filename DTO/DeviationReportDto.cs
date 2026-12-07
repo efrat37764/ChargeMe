@@ -8,8 +8,6 @@ namespace DTO
 {
     public class DeviationReportDto
     {
-        //Id, BookingId, ReportedByUserId,
-        //CreatedAt, DeviationDuration
         public int Id { get; set; }
         public int BookingId { get; set; }
         public int ReportedByUserId { get; set; }
