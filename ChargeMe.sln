@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36616.10 d17.14
+VisualStudioVersion = 17.14.36616.10
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChargeMe", "ChargeMe\ChargeMe.csproj", "{7F7E1B97-1C49-4F3A-8952-B1CD7D0352C4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{7A4DE355-90C5-4A4F-930F-4D7B5535CF28}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTO", "DTO\DTO.csproj", "{F0F02016-EB19-BCCD-8D56-0C58F454315B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{7A4DE355-90C5-4A4F-930F-4D7B5535CF28}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7A4DE355-90C5-4A4F-930F-4D7B5535CF28}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7A4DE355-90C5-4A4F-930F-4D7B5535CF28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0F02016-EB19-BCCD-8D56-0C58F454315B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0F02016-EB19-BCCD-8D56-0C58F454315B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0F02016-EB19-BCCD-8D56-0C58F454315B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0F02016-EB19-BCCD-8D56-0C58F454315B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
