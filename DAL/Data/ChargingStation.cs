@@ -22,6 +22,5 @@ namespace DAL.Data
         public Address Address { get; set; }
         public string Barcode { get; set; }
         public List<Booking> Bookings { get; set; }
-
     }
 }
