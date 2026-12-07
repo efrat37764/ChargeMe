@@ -19,7 +19,8 @@ builder.Services.AddDbContext<ChargeMeDB>(options =>
 builder.Services.AddScoped<IConnectorTypeRepository, ConnectorTypeRepository>();
 builder.Services.AddScoped<IDeviationReportRepository, DeviationReportRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
-
+builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+builder.Services.AddScoped<IChargingStationRepository, ChargingStationRepository>();
 
 var app = builder.Build();
 
