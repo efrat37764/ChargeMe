@@ -1,0 +1,53 @@
+﻿using DAL.Data;
+using DTO;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using AutoMapper;
+
+namespace BLL
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile()
+        {
+            // User
+            CreateMap<User, UserDto>();
+            CreateMap<UserPostDto, User>();
+            CreateMap<UserUpdateDto, User>();
+
+            // ConnectorType
+            CreateMap<ConnectorType, ConnectorTypeDto>();
+
+            // ChargingStation: Entity -> Dto
+            CreateMap<ChargingStation, ChargingStationDto>()
+                .ForMember(d => d.City, o => o.MapFrom(s => s.Address.City))
+                .ForMember(d => d.Street, o => o.MapFrom(s => s.Address.Street))
+                .ForMember(d => d.HouseNumber, o => o.MapFrom(s => s.Address.HouseNumber))
+                .ForMember(d => d.PowerKw, o => o.MapFrom(s => s.ConnectorType.PowerKw))
+                .ForMember(d => d.PricePerHour, o => o.MapFrom(s => s.ConnectorType.PricePerHour));
+
+            // ChargingStation: Dto -> Entity
+            CreateMap<ChargingStationPostDto, ChargingStation>()
+                .ForPath(d => d.Address.City, o => o.MapFrom(s => s.City))
+                .ForPath(d => d.Address.Street, o => o.MapFrom(s => s.Street))
+                .ForPath(d => d.Address.HouseNumber, o => o.MapFrom(s => s.HouseNumber));
+
+            CreateMap<ChargingStationUpdateDto, ChargingStation>()
+                .ForPath(d => d.Address.City, o => o.MapFrom(s => s.City))
+                .ForPath(d => d.Address.Street, o => o.MapFrom(s => s.Street))
+                .ForPath(d => d.Address.HouseNumber, o => o.MapFrom(s => s.HouseNumber));
+
+            // Booking
+            CreateMap<Booking, BookingDto>();
+            CreateMap<BookingPostDto, Booking>();
+
+            // DeviationReport
+            CreateMap<DeviationReport, DeviationReportDto>();
+            CreateMap<DeviationReportPostDto, DeviationReport>();
+        }
+    }
+}
