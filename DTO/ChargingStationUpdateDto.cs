@@ -8,7 +8,7 @@ namespace DTO
 {
     public class ChargingStationUpdateDto
     {
-        public string ConnectorTypeId { get; set; }
+        public int ConnectorTypeId { get; set; }
         public string City { get; set; }
         public string Street { get; set; }
         public string HouseNumber { get; set; }

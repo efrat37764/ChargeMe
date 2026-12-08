@@ -10,7 +10,7 @@ namespace DTO
     {
         public int Id { get; set; }
         public int UserId { get; set; }
-        public string ConnectorTypeId { get; set; }
+        public int ConnectorTypeId { get; set; }
         public string ConnectorTypeName { get; set; }
         public string Barcode { get; set; }
         public double PowerKw { get; set; }

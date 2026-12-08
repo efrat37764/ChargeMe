@@ -9,7 +9,7 @@ namespace DTO
     public class ChargingStationPostDto
     {
         public int UserId { get; set; }
-        public string ConnectorTypeId { get; set; }
+        public int ConnectorTypeId { get; set; }
         public string Barcode { get; set; }
         public string City { get; set; }
         public string Street { get; set; }
