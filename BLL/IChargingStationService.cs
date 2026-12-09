@@ -12,7 +12,7 @@ namespace BLL
         Task<List<ChargingStationDto>> GetAllAsync();
         Task<ChargingStationDto?> GetByIdAsync(int id);
         Task AddAsync(ChargingStationPostDto dto);
-        Task UpdateAsync(ChargingStationUpdateDto dto);
+        Task UpdateAsync(int id, ChargingStationUpdateDto dto);
         Task<bool> DeleteAsync(int id);
     }
 }
