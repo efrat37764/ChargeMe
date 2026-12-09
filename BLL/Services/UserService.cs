@@ -40,18 +40,19 @@ namespace BLL.Services
         public async Task AddAsync(UserPostDto userPostDto)
         {
             var user = _mapper.Map<User>(userPostDto);
+            
             await _userRepository.AddAsync(user);
         }
 
         public async Task UpdateAsync(UserUpdateDto userUpdateDto)
         {
-            var existing = await _userRepository.GetByIdAsync(userUpdateDto.Id);
+            var user = await _userRepository.GetByIdAsync(userUpdateDto.Id);
 
-            if (existing == null)
-                throw new KeyNotFoundException($"User {userUpdateDto.Id} not found");
+            if (user == null)
+                return;
 
-            _mapper.Map(userUpdateDto, existing);
-            await _userRepository.UpdateAsync(existing);
+            _mapper.Map(userUpdateDto, user);
+            await _userRepository.UpdateAsync(user);
         }
 
         public async Task<bool> DeleteAsync(int id)

@@ -40,19 +40,22 @@ namespace BLL.Services
         public async Task AddAsync(DeviationReportPostDto deviationReportPostDto)
         {
             var deviationReport = _mapper.Map<DeviationReport>(deviationReportPostDto);
+            
             deviationReport.CreatedAt = DateTime.UtcNow;
+            
             await _deviationReportRepository.AddAsync(deviationReport);
         }
 
         public async Task UpdateAsync(DeviationReportUpdateDto deviationReportUpdateDto)
         {
-            var existing = await _deviationReportRepository.GetByIdAsync(deviationReportUpdateDto.Id);
+            var deviationReport = await _deviationReportRepository.GetByIdAsync(deviationReportUpdateDto.Id);
 
-            if (existing == null)
-                throw new KeyNotFoundException($"DeviationReport {deviationReportUpdateDto.Id} not found");
+            if (deviationReport == null)
+                return;
 
-            _mapper.Map(deviationReportUpdateDto, existing);
-            await _deviationReportRepository.UpdateAsync(existing);
+            _mapper.Map(deviationReportUpdateDto, deviationReport);
+            
+            await _deviationReportRepository.UpdateAsync(deviationReport);
         }
 
         public async Task<bool> DeleteAsync(int id)

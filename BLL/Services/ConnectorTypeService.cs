@@ -40,18 +40,20 @@ namespace BLL.Services
         public async Task AddAsync(ConnectorTypeDto connectorTypeDto)
         {
             var connectorType = _mapper.Map<ConnectorType>(connectorTypeDto);
+            
             await _connectorTypeRepository.AddAsync(connectorType);
         }
 
         public async Task UpdateAsync(ConnectorTypeDto connectorTypeDto)
         {
-            var existing = await _connectorTypeRepository.GetByIdAsync(connectorTypeDto.Id);
+            var connectorType = await _connectorTypeRepository.GetByIdAsync(connectorTypeDto.Id);
 
-            if (existing == null)
-                throw new KeyNotFoundException($"ConnectorType {connectorTypeDto.Id} not found");
+            if (connectorType == null)
+                return;
 
-            _mapper.Map(connectorTypeDto, existing);
-            await _connectorTypeRepository.UpdateAsync(existing);
+            _mapper.Map(connectorTypeDto, connectorType);
+
+            await _connectorTypeRepository.UpdateAsync(connectorType);
         }
 
         public async Task<bool> DeleteAsync(int id)
