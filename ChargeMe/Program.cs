@@ -1,5 +1,6 @@
 using DAL.Data;
 using DAL.Repositories;
+using BLL.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,6 +22,11 @@ builder.Services.AddScoped<IDeviationReportRepository, DeviationReportRepository
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IBookingRepository, BookingRepository>();
 builder.Services.AddScoped<IChargingStationRepository, ChargingStationRepository>();
+
+// ===============BLL===============
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IDeviationReportService, DeviationReportService>();
+builder.Services.AddScoped<IConnectorTypeService, ConnectorTypeService>();
 
 var app = builder.Build();
 
