@@ -27,6 +27,8 @@ builder.Services.AddScoped<IChargingStationRepository, ChargingStationRepository
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IDeviationReportService, DeviationReportService>();
 builder.Services.AddScoped<IConnectorTypeService, ConnectorTypeService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IChargingStationService, ChargingStationService>();
 
 var app = builder.Build();
 
