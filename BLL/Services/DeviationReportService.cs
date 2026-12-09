@@ -46,9 +46,9 @@ namespace BLL.Services
             await _deviationReportRepository.AddAsync(deviationReport);
         }
 
-        public async Task UpdateAsync(DeviationReportUpdateDto deviationReportUpdateDto)
+        public async Task UpdateAsync(int id, DeviationReportUpdateDto deviationReportUpdateDto)
         {
-            var deviationReport = await _deviationReportRepository.GetByIdAsync(deviationReportUpdateDto.Id);
+            var deviationReport = await _deviationReportRepository.GetByIdAsync(id);
 
             if (deviationReport == null)
                 return;

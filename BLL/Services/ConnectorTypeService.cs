@@ -44,9 +44,9 @@ namespace BLL.Services
             await _connectorTypeRepository.AddAsync(connectorType);
         }
 
-        public async Task UpdateAsync(ConnectorTypeDto connectorTypeDto)
+        public async Task UpdateAsync(int id, ConnectorTypeDto connectorTypeDto)
         {
-            var connectorType = await _connectorTypeRepository.GetByIdAsync(connectorTypeDto.Id);
+            var connectorType = await _connectorTypeRepository.GetByIdAsync(id);
 
             if (connectorType == null)
                 return;
