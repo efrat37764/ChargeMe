@@ -5,10 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 using AutoMapper;
 
-namespace BLL
+namespace BLL.Mapping
 {
     public class MappingProfile : Profile
     {
@@ -16,11 +15,12 @@ namespace BLL
         {
             // User
             CreateMap<User, UserDto>();
-            CreateMap<UserPostDto, User>();
+            CreateMap<UserPostDto, User>()
+                .ForMember(d => d.PasswordHash, o => o.MapFrom(s => s.Password));
             CreateMap<UserUpdateDto, User>();
 
             // ConnectorType
-            CreateMap<ConnectorType, ConnectorTypeDto>();
+            CreateMap<ConnectorType, ConnectorTypeDto>().ReverseMap();
 
             // ChargingStation: Entity -> Dto
             CreateMap<ChargingStation, ChargingStationDto>()
@@ -48,6 +48,7 @@ namespace BLL
             // DeviationReport
             CreateMap<DeviationReport, DeviationReportDto>();
             CreateMap<DeviationReportPostDto, DeviationReport>();
+            CreateMap<DeviationReportUpdateDto, DeviationReport>();
         }
     }
 }
