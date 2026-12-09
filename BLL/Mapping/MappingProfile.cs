@@ -20,7 +20,8 @@ namespace BLL.Mapping
             CreateMap<UserUpdateDto, User>();
 
             // ConnectorType
-            CreateMap<ConnectorType, ConnectorTypeDto>().ReverseMap();
+            CreateMap<ConnectorType, ConnectorTypeDto>().ReverseMap()
+                .ForMember(d => d.Id, o => o.Ignore());
 
             // ChargingStation: Entity -> Dto
             CreateMap<ChargingStation, ChargingStationDto>()

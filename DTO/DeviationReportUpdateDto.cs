@@ -8,7 +8,6 @@ namespace DTO
 {
     public class DeviationReportUpdateDto
     {
-        public int Id { get; set; }
         public int DeviationDuration { get; set; }
     }
 }

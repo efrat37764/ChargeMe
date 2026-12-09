@@ -13,7 +13,7 @@ namespace BLL.Services
         Task<List<ConnectorTypeDto>> GetAllAsync();
         Task<ConnectorTypeDto?> GetByIdAsync(int id);
         Task AddAsync(ConnectorTypeDto connectorTypeDto);
-        Task UpdateAsync(ConnectorTypeDto connectorTypeDto);
+        Task UpdateAsync(int id, ConnectorTypeDto connectorTypeDto);
         Task<bool> DeleteAsync(int id);
     }
 }

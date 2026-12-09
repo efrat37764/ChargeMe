@@ -44,9 +44,9 @@ namespace BLL.Services
             await _userRepository.AddAsync(user);
         }
 
-        public async Task UpdateAsync(UserUpdateDto userUpdateDto)
+        public async Task UpdateAsync(int id, UserUpdateDto userUpdateDto)
         {
-            var user = await _userRepository.GetByIdAsync(userUpdateDto.Id);
+            var user = await _userRepository.GetByIdAsync(id);
 
             if (user == null)
                 return;

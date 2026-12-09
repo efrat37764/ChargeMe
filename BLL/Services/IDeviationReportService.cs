@@ -13,7 +13,7 @@ namespace BLL.Services
         Task<List<DeviationReportDto>> GetAllAsync();
         Task<DeviationReportDto?> GetByIdAsync(int id);
         Task AddAsync(DeviationReportPostDto deviationReportPostDto);
-        Task UpdateAsync(DeviationReportUpdateDto deviationReportUpdateDto);
+        Task UpdateAsync(int id, DeviationReportUpdateDto deviationReportUpdateDto);
         Task<bool> DeleteAsync(int id);
     }
 }
