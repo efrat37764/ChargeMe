@@ -26,8 +26,6 @@
   <ItemGroup>
     <Folder Include="DAL\" />
     <Folder Include="Services\" />
-    <Folder Include="Controllers\" />
-    <Folder Include="Mapping\" />
   </ItemGroup>
 
   <ItemGroup>
