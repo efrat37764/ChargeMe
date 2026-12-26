@@ -35,12 +35,14 @@ namespace BLL.Mapping
             CreateMap<ChargingStationPostDto, ChargingStation>()
                 .ForPath(d => d.Address.City, o => o.MapFrom(s => s.City))
                 .ForPath(d => d.Address.Street, o => o.MapFrom(s => s.Street))
-                .ForPath(d => d.Address.HouseNumber, o => o.MapFrom(s => s.HouseNumber));
+                .ForPath(d => d.Address.HouseNumber, o => o.MapFrom(s => s.HouseNumber))
+                .ForMember(d => d.Image, o => o.Ignore());
 
             CreateMap<ChargingStationUpdateDto, ChargingStation>()
                 .ForPath(d => d.Address.City, o => o.MapFrom(s => s.City))
                 .ForPath(d => d.Address.Street, o => o.MapFrom(s => s.Street))
-                .ForPath(d => d.Address.HouseNumber, o => o.MapFrom(s => s.HouseNumber));
+                .ForPath(d => d.Address.HouseNumber, o => o.MapFrom(s => s.HouseNumber))
+                .ForMember(d => d.Image, o => o.Ignore());
 
             // Booking
             CreateMap<Booking, BookingDto>();

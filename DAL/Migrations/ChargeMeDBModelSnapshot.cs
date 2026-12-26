@@ -72,6 +72,9 @@ namespace DAL.Migrations
                     b.Property<int>("ConnectorTypeId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 

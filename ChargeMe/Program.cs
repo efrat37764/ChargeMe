@@ -1,6 +1,7 @@
+using BLL.Mapping;
+using BLL.Services;
 using DAL.Data;
 using DAL.Repositories;
-using BLL.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,6 +30,8 @@ builder.Services.AddScoped<IDeviationReportService, DeviationReportService>();
 builder.Services.AddScoped<IConnectorTypeService, ConnectorTypeService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IChargingStationService, ChargingStationService>();
+
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
 var app = builder.Build();
 
