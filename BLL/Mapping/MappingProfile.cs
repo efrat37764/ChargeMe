@@ -19,8 +19,10 @@ namespace BLL.Mapping
                 .ForMember(d => d.PasswordHash, o => o.MapFrom(s => s.Password))
                 .ForMember(d => d.Id, o => o.Ignore())
                 .ForMember(d => d.ChargingStations, o => o.Ignore())
-                .ForMember(d => d.Bookings, o => o.Ignore());
+                .ForMember(d => d.Bookings, o => o.Ignore())
+                .ForMember(d => d.Image, o => o.Ignore());
             CreateMap<UserUpdateDto, User>()
+                .ForMember(d => d.Image, o => o.Ignore())
                 .ForMember(d => d.Id, o => o.Ignore())
                 .ForMember(d => d.Email, o => o.Ignore())
                 .ForMember(d => d.PasswordHash, o => o.Ignore())

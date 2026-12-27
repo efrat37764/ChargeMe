@@ -63,6 +63,19 @@ public class UserControllerTests
     }
 
     [Fact]
+    public async Task Add_ReturnsBadRequest_WhenServiceThrowsArgumentException()
+    {
+        var dto = new UserPostDto { Name = "User", Email = "user@example.com" };
+        _userService.Setup(service => service.AddAsync(dto))
+            .ThrowsAsync(new ArgumentException("Invalid image file."));
+
+        var result = await _controller.Add(dto);
+
+        var response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.Equal("Invalid image file.", response.Value);
+    }
+
+    [Fact]
     public async Task Update_ReturnsNoContent_WhenServiceUpdatesUser()
     {
         var dto = new UserUpdateDto { Name = "Updated User" };
@@ -71,6 +84,19 @@ public class UserControllerTests
 
         Assert.IsType<NoContentResult>(result);
         _userService.Verify(service => service.UpdateAsync(1, dto), Times.Once);
+    }
+
+    [Fact]
+    public async Task Update_ReturnsBadRequest_WhenServiceThrowsArgumentException()
+    {
+        var dto = new UserUpdateDto { Name = "Updated User" };
+        _userService.Setup(service => service.UpdateAsync(1, dto))
+            .ThrowsAsync(new ArgumentException("Invalid image file."));
+
+        var result = await _controller.Update(1, dto);
+
+        var response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.Equal("Invalid image file.", response.Value);
     }
 
     [Fact]

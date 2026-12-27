@@ -13,6 +13,7 @@ namespace DAL.Data
         public string Email { get; set; }
         public string PasswordHash { get; set; }
         public string Phone { get; set; }
+        public string? Image { get; set; }
         public List<ChargingStation> ChargingStations { get; set; }
         public List<Booking> Bookings { get; set; }
     }
