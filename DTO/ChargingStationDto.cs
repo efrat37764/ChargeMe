@@ -13,6 +13,7 @@ namespace DTO
         public string ConnectorTypeId { get; set; }
         public string ConnectorTypeName { get; set; }
         public string Barcode { get; set; }
+        public string? Image { get; set; }
         public double PowerKw { get; set; }
         public decimal PricePerHour { get; set; }
         public string City { get; set; }

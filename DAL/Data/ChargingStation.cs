@@ -21,6 +21,7 @@ namespace DAL.Data
         public ConnectorType ConnectorType { get; set; }
         public Address Address { get; set; }
         public string Barcode { get; set; }
+        public string? Image { get; set; }
         public List<Booking> Bookings { get; set; }
     }
 }

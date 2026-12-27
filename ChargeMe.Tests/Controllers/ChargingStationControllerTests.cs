@@ -63,6 +63,20 @@ public class ChargingStationControllerTests
     }
 
     [Fact]
+    public async Task Add_ReturnsBadRequest_WhenServiceThrowsArgumentException()
+    {
+        var dto = new ChargingStationPostDto { Barcode = "ABC", City = "City" };
+        _chargingStationService
+            .Setup(service => service.AddAsync(dto))
+            .ThrowsAsync(new ArgumentException("Invalid image file."));
+
+        var result = await _controller.Add(dto);
+
+        var response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.Equal("Invalid image file.", response.Value);
+    }
+
+    [Fact]
     public async Task Update_ReturnsNoContent_WhenServiceUpdatesStation()
     {
         var dto = new ChargingStationUpdateDto { City = "Updated City" };
@@ -71,6 +85,20 @@ public class ChargingStationControllerTests
 
         Assert.IsType<NoContentResult>(result);
         _chargingStationService.Verify(service => service.UpdateAsync(1, dto), Times.Once);
+    }
+
+    [Fact]
+    public async Task Update_ReturnsBadRequest_WhenServiceThrowsArgumentException()
+    {
+        var dto = new ChargingStationUpdateDto { City = "Updated City" };
+        _chargingStationService
+            .Setup(service => service.UpdateAsync(1, dto))
+            .ThrowsAsync(new ArgumentException("Invalid image file."));
+
+        var result = await _controller.Update(1, dto);
+
+        var response = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.Equal("Invalid image file.", response.Value);
     }
 
     [Fact]

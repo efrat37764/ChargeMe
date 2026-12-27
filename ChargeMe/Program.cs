@@ -1,9 +1,15 @@
+using BLL.Mapping;
+using BLL.Services;
 using DAL.Data;
 using DAL.Repositories;
-using BLL.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var imagesFolder = builder.Configuration["ImagesFolder"] ?? "../Images";
+var imagesFolderPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, imagesFolder));
+Directory.CreateDirectory(imagesFolderPath);
 
 // Add services to the container.
 
@@ -29,6 +35,9 @@ builder.Services.AddScoped<IDeviationReportService, DeviationReportService>();
 builder.Services.AddScoped<IConnectorTypeService, ConnectorTypeService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IChargingStationService, ChargingStationService>();
+builder.Services.AddSingleton<IImageService>(new ImageService(imagesFolderPath));
+
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
 var app = builder.Build();
 
@@ -40,6 +49,12 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(imagesFolderPath),
+    RequestPath = "/images"
+});
 
 app.UseAuthorization();
 
