@@ -34,17 +34,31 @@ namespace ChargeMe.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Add(UserPostDto dto)
+        public async Task<IActionResult> Add([FromForm] UserPostDto dto)
         {
-            await _userService.AddAsync(dto);
-            return Ok();
+            try
+            {
+                await _userService.AddAsync(dto);
+                return Ok();
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, UserUpdateDto dto)
+        public async Task<IActionResult> Update(int id, [FromForm] UserUpdateDto dto)
         {
-            await _userService.UpdateAsync(id, dto);
-            return NoContent();
+            try
+            {
+                await _userService.UpdateAsync(id, dto);
+                return NoContent();
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpDelete("{id:int}")]

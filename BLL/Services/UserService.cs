@@ -2,11 +2,6 @@
 using DAL.Data;
 using DAL.Repositories;
 using DTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BLL.Services
 {
@@ -14,11 +9,13 @@ namespace BLL.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
+        private readonly IImageService _imageService;
 
-        public UserService(IUserRepository userRepository, IMapper mapper)
+        public UserService(IUserRepository userRepository, IMapper mapper, IImageService imageService)
         {
             _userRepository = userRepository;
             _mapper = mapper;
+            _imageService = imageService;
         }
 
         public async Task<List<UserDto>> GetAllAsync()
@@ -40,8 +37,25 @@ namespace BLL.Services
         public async Task AddAsync(UserPostDto userPostDto)
         {
             var user = _mapper.Map<User>(userPostDto);
-            
-            await _userRepository.AddAsync(user);
+            string? imageFileName = null;
+
+            if (userPostDto.ImageFile != null)
+            {
+                imageFileName = await _imageService.SaveAsync(userPostDto.ImageFile);
+                user.Image = imageFileName;
+            }
+
+            try
+            {
+                await _userRepository.AddAsync(user);
+            }
+            catch
+            {
+                if (imageFileName != null)
+                    _imageService.Delete(imageFileName);
+
+                throw;
+            }
         }
 
         public async Task UpdateAsync(int id, UserUpdateDto userUpdateDto)
@@ -51,13 +65,43 @@ namespace BLL.Services
             if (user == null)
                 return;
 
+            var oldImageFileName = user.Image;
             _mapper.Map(userUpdateDto, user);
-            await _userRepository.UpdateAsync(user);
+
+            string? newImageFileName = null;
+            if (userUpdateDto.ImageFile != null)
+            {
+                newImageFileName = await _imageService.SaveAsync(userUpdateDto.ImageFile);
+                user.Image = newImageFileName;
+            }
+
+            try
+            {
+                await _userRepository.UpdateAsync(user);
+            }
+            catch
+            {
+                if (newImageFileName != null)
+                    _imageService.Delete(newImageFileName);
+
+                throw;
+            }
+
+            if (newImageFileName != null && oldImageFileName != null)
+                _imageService.Delete(oldImageFileName);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            return await _userRepository.DeleteAsync(id);
+            var user = await _userRepository.GetByIdAsync(id);
+            if (user == null)
+                return false;
+
+            var deleted = await _userRepository.DeleteAsync(id);
+            if (deleted && user.Image != null)
+                _imageService.Delete(user.Image);
+
+            return deleted;
         }
     }
 }
