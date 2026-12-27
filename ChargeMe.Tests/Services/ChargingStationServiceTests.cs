@@ -13,11 +13,12 @@ public class ChargingStationServiceTests
 {
     private readonly Mock<IChargingStationRepository> _repository = new();
     private readonly ChargingStationService _service;
+    private readonly Mock<IImageService> _imageService = new();
 
     public ChargingStationServiceTests()
     {
         var configuration = new MapperConfiguration(expression => expression.AddProfile<MappingProfile>(), NullLoggerFactory.Instance);
-        _service = new ChargingStationService(_repository.Object, configuration.CreateMapper());
+        _service = new ChargingStationService(_repository.Object, configuration.CreateMapper(), _imageService.Object);
     }
 
     [Fact]
@@ -144,6 +145,7 @@ public class ChargingStationServiceTests
     [InlineData(false)]
     public async Task DeleteAsync_ReturnsRepositoryResult_WhenCalled(bool expected)
     {
+        _repository.Setup(repository => repository.GetByIdAsync(5)).ReturnsAsync(new ChargingStation { Id = 5 });
         _repository.Setup(repository => repository.DeleteAsync(5)).ReturnsAsync(expected);
 
         var result = await _service.DeleteAsync(5);
